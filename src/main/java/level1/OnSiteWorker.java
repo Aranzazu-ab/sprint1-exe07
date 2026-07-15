@@ -1,7 +1,7 @@
 package level1;
 
 public class OnSiteWorker extends Worker {
-    private static double gasoline= 200;
+    private static final double GASOLINE= 200;
 
     public OnSiteWorker(String name, String surname, double priceHour){
         super(name, surname, priceHour);
@@ -10,8 +10,18 @@ public class OnSiteWorker extends Worker {
 
     @Override
     public double calculateSalary(double hoursWorked){
-        return (hoursWorked* getPriceHour() + gasoline);
+        if (hoursWorked<0){
+            throw new IllegalArgumentException("The worked hours can't be negative");
+        }
+        return super.calculateSalary(hoursWorked)+ GASOLINE;
     }
+
+
+    public String completeWorkerName (){
+        return getName() +" "+ getSurname();
+    }
+
+
 
 
 }

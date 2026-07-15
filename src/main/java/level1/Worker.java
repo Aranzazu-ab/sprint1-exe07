@@ -1,14 +1,14 @@
 package level1;
 
 public class Worker {
-    private String name;
-    private String surname;
-    private double priceHour;
+    private final String name;
+    private final String surname;
+    private static double priceHour;
 
     public Worker(String name, String surname, double priceHour) {
         this.name = validateString(name, "name");
         this.surname = validateString(surname, "surname");
-        this.priceHour = validateDouble(priceHour);
+        this.priceHour = validateDouble(priceHour,"priceHour");
     }
 
     public String getName() {
