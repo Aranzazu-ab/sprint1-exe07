@@ -16,5 +16,4 @@ public class OnLineWorker extends Worker {
     public double twoMonthsSalary(double hoursWorked){
         return calculateSalary(hoursWorked) * 2;
     }
-
 }

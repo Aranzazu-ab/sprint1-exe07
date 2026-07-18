@@ -43,7 +43,6 @@ public class Serializer {
                             .append(field.getName())
                             .append("\": ")
                             .append(formatValue(field.get(object)));
-
                 } catch (IllegalAccessException exception) {
                     throw new RuntimeException("Field can't be read  " + field.getName(), exception);
                 }
@@ -67,13 +66,6 @@ public class Serializer {
             throw new RuntimeException("There was an error trying to write the JSON file", exception);
         }
     }
-    /*
-    writeToFile(
-    "C:/Documentos/JSON",
-    "persona.json",
-    "{\"nombre\":\"Ana\"}"
-);
-     */
 
     private static String formatValue(Object value) {
         if (value == null) {
