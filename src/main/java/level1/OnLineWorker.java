@@ -9,9 +9,6 @@ public class OnLineWorker extends Worker {
 
     @Override
     public double calculateSalary(double hoursWorked){
-        if (hoursWorked<0) {
-            throw new IllegalArgumentException("The worked hours can't be negative");
-        }
         return super.calculateSalary(hoursWorked) + INTERNET_RATE;
     }
 

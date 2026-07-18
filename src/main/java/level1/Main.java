@@ -13,7 +13,7 @@ public class Main {
 
         System.out.println("Deprecated method in Online Worker " + workerOnline.twoMonthsSalary(35.5));
 
-        System.out.println("Deprecated method with @SuppressWarnings in Onsite Worker " + workerOnsite.completeWorkerName());//TODO get name y surname
+        System.out.println("Deprecated method with @SuppressWarnings in Onsite Worker " + workerOnsite.completeWorkerName());
 
     }
 }

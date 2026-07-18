@@ -1,14 +1,17 @@
 package level1;
 
+import level2.MyAnnotation;
+
+@MyAnnotation(directory = "json")
 public class Worker {
     private final String name;
     private final String surname;
-    private static double priceHour;
+    private final double priceHour;
 
     public Worker(String name, String surname, double priceHour) {
         this.name = validateString(name, "name");
         this.surname = validateString(surname, "surname");
-        this.priceHour = validateDouble(priceHour,"priceHour");
+        this.priceHour = validatePositive(priceHour,"priceHour");
     }
 
     public String getName() {
@@ -24,7 +27,7 @@ public class Worker {
     }
 
     public double calculateSalary(double hoursWorked){
-        validateDouble(hoursWorked, "worked hours");
+        validatePositive(hoursWorked, "worked hours");
         return (hoursWorked*priceHour);
     }
 
@@ -35,7 +38,7 @@ public class Worker {
         return value;
     }
 
-    private double validateDouble(double value, String fieldValue){
+    private double validatePositive(double value, String fieldValue){
         if (value<0){
             throw new IllegalArgumentException(fieldValue + " can't be negative");
         }
