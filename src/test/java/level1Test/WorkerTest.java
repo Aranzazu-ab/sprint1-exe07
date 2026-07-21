@@ -13,7 +13,6 @@ public class WorkerTest {
         assertEquals(200, worker.calculateSalary(10));
     }
 
-
     @Test
     void shouldThrowExceptionWhenNameIsBlank() {
         assertThrows(

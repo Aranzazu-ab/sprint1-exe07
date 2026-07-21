@@ -8,7 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class Serializer {
-    public static void export(Object object) {//TODO
+    public static void export(Object object) {
         Class<?> aClass = object.getClass();
 
         if (!aClass.isAnnotationPresent(MyAnnotation.class)) {
@@ -23,7 +23,7 @@ public class Serializer {
         writeToFile(directory, aClass.getSimpleName() + ".json", json);
     }
 
-    private static String createJson(Object object, Class<?> aClass) {//TODO ObjectMapper
+    private static String createJson(Object object, Class<?> aClass) {
         StringBuilder sb = new StringBuilder("{\n");
         boolean first = true;
 
