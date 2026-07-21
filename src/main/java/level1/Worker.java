@@ -2,7 +2,7 @@ package level1;
 
 import level2.MyAnnotation;
 
-@MyAnnotation(directory = "json")
+@MyAnnotation(directory = "output")
 public class Worker {
     private final String name;
     private final String surname;

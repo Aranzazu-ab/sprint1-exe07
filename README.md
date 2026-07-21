@@ -73,11 +73,16 @@ user-defined annotations can store metadata that can later be accessed during pr
 
 ## STRUCTURE
 ```text
+level1/
+└── Worker.java
+
 level2/
 ├── MyAnnotation.java
 ├── Main.java
+├── Serializer.java
 └── level2Test/
-    └── MyAnnotationTest.java
+    ├── MyAnnotationTest.java
+    └── SerializerTest.java
 ```
 
 **MyAnnotation.java**
@@ -90,83 +95,45 @@ Element:
 * `directory()`
 
 **Main.java**
-Checks whether the Worker class contains the custom annotation and reads its configured value.
-
-## BEHAVIOUR
-The Worker class is annotated with:
-`@MyAnnotation(directory = "json")`
-
-Using Reflection, the application checks whether the class contains the annotation.
-If present, it retrieves the annotation instance and prints the configured directory.
-
-```text
-Name: Ana
-Directory: json
-```
-
-## CONCLUSION
-This exercise demonstrates how to create custom annotations and retrieve their values at runtime. The annotation stores 
-configuration metadata independently from the application logic and prepares the project for runtime processing.
-
-# LEVEL 3 – SERIALIZATION WITH REFLECTION
-This level combines custom annotations with Java Reflection to create a simple JSON serializer. Any class annotated with 
-`@MyAnnotation` can be exported automatically into a JSON file.
-
-## STRUCTURE
-```text
-level3/
-├── Serializer.java
-├── Main.java
-└── level3Test/
-└── SerializerTest.java
-```
+Creates a Worker instance and delegates the export logic to Serializer.export(...), which reads the custom annotation and 
+serializes the object to a JSON file.
 
 **Serializer.java**
+Uses Reflection to check whether the given object's class is annotated with @MyAnnotation. If present, it reads the directory 
+value from the annotation, builds a JSON representation of the object's fields, and writes it to a file named <ClassName>.json 
+inside that directory.
 Implements the serialization process.
 * `export()`
 * `createJson()`
 * `writeToFile()`
 * `formatValue()`
 
-**Main.java**
-Creates a Worker object and exports it as a JSON file.
-
 ## BEHAVIOUR
-The serializer receives any object through the `export()` method.
+The Worker class is annotated with:
+`@MyAnnotation(directory = "output")`
 
-Using Reflection:
-* obtains the object's class;
-* verifies that it is annotated with @MyAnnotation;
-* retrieves the output directory defined in the annotation;
-* reads all declared fields;
-* ignores static fields;
-* accesses private fields using setAccessible(true);
-* converts every field into JSON format;
-* writes the generated JSON into a file.
+Using Reflection, Serializer.export(...) checks whether the object's class contains the annotation. If present, it retrieves 
+the configured directory, converts the object's fields into JSON format, and writes the result to a file (e.g. output/Worker.json).
 
-Example:
-Worker worker = new Worker("Anna", "Garcia", 20);
-Serializer.export(worker);
-
-Generated file:
-```text
-json/
-└── Worker.json
-```
-
-Generated JSON:
+Example output file (output/Worker.json):
 ```text
 {
-"name": "Anna",
+"name": "Ana",
 "surname": "Garcia",
 "priceHour": 20.0
 }
 ```
-Output:
-`The JSON file was created in: json/Worker.json`
+
+## **TESTS**
+
+MyAnnotationTest: verifies that Worker is annotated with @MyAnnotation and that the configured directory matches the expected value.
+SerializerTest: verifies that calling Serializer.export(...) creates the expected JSON file and that its content includes the correct field values.
 
 ## CONCLUSION
-This exercise combines custom annotations with Java Reflection to create a reusable JSON serializer. Reflection allows 
-the application to inspect objects dynamically, access private fields, ignore static members and generate JSON without 
-writing serialization code for each class. Together with the custom annotation, this approach produces a flexible and 
-reusable serialization mechanism while providing practical experience with one of Java's most powerful runtime features.
+This exercise combines custom annotations with Java Reflection to create a reusable JSON serializer. The
+`@MyAnnotation` annotation stores configuration metadata — the target directory — separately from the
+application logic. Reflection then allows the application to inspect objects dynamically: it detects the
+annotation, accesses private fields via `setAccessible(true)`, ignores static members, and generates JSON
+without writing custom serialization code for each class. Together, this approach produces a flexible and
+reusable mechanism — adding JSON export to a new class only requires annotating it, with no changes needed
+in `Serializer` — and provides practical experience with one of Java's most powerful runtime features.
